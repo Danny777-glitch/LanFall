@@ -1,0 +1,13 @@
+
+===========================================================================
+  BENCHMARK SUMMARY: FINAL_UNCAPPED (Cap: 0 FPS | Duration: 30s | Preset: HIGH)
+===========================================================================
+  Average Power Draw:       33.5 W   (Peak:   46.1 W)
+  Average GPU Load:         33.1 %   (Peak:   63.0 %)
+  Average Temperature:      46.4 °C  (Peak:   49.8 °C)
+  Average Frame Rate:      135.1 FPS (Min:   1.0, Max: 144.0)
+  Average Frame Time:       6.97 ms
+  Average VRAM Memory:    1499.8 MB
+  Average Draw Calls:        449 DC
+===========================================================================
+Merged data written to: docs/perf/final_uncapped.csv

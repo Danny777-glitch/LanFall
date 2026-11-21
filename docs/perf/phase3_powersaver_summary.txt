@@ -1,0 +1,13 @@
+
+===========================================================================
+  BENCHMARK SUMMARY: PHASE3_POWERSAVER (Cap: 60 FPS | Duration: 30s | Preset: POWER_SAVER)
+===========================================================================
+  Average Power Draw:       13.9 W   (Peak:   15.6 W)
+  Average GPU Load:          8.8 %   (Peak:   12.0 %)
+  Average Temperature:      42.6 °C  (Peak:   42.8 °C)
+  Average Frame Rate:       57.9 FPS (Min:   1.0, Max:  60.0)
+  Average Frame Time:      16.65 ms
+  Average VRAM Memory:    1054.1 MB
+  Average Draw Calls:        397 DC
+===========================================================================
+Merged data written to: docs/perf/phase3_powersaver.csv

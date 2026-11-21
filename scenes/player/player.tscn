@@ -168,7 +168,7 @@ target_position = Vector3(0, 0, -100)
 [node name="Weapons" type="Node3D" parent="Head/Camera3D"]
 
 [node name="TacticalRifle" parent="Head/Camera3D/Weapons" instance=ExtResource("3_rifle")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, -0.19, -0.42)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16, -0.15, -0.32)
 
 [node name="TacticalPistol" parent="Head/Camera3D/Weapons" instance=ExtResource("4_pistol")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, -0.16, -0.36)

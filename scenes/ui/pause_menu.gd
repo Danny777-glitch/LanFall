@@ -138,7 +138,13 @@ func _on_preset_cycle() -> void:
 			idx = 0
 		else:
 			idx = (idx + 1) % PRESET_OPTIONS.size()
-		perf.set_quality_preset(PRESET_OPTIONS[idx])
+		var next_preset: String = PRESET_OPTIONS[idx]
+		perf.set_quality_preset(next_preset)
+		if next_preset == "POWER_SAVER":
+			perf.set_max_fps(60)
+			perf.set_render_scale(0.75)
+		elif next_preset in ["HIGH", "ULTRA"]:
+			perf.set_render_scale(1.0)
 		_refresh_ui_from_perf()
 
 

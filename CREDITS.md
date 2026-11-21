@@ -95,3 +95,11 @@ All external visual and 3D assets used in this project are 100% public domain / 
 
 ## 4. Map Architecture & Design
 All modular structures (open warehouse, gabled slatted beams, shipping container stacks with walkable stairs/ramps, perimeter fences, train cars, and spawn compounds) were created specifically for LAN Fall using Godot CSG / MeshInstances and original CC0 textures.
+
+---
+
+## 5. Weapons & Viewmodels
+* **Vanguard AR Tactical Carbine Viewmodel (`vanguard_ar_metal.obj`, `vanguard_ar_polymer.obj`, `vanguard_ar_optic.obj`, `vanguard_ar_lens.obj`)**
+  - Author: LAN Fall Technical Art Team
+  - Design: Custom chamfered tactical carbine with M-LOK handguard, 20-slot Picatinny rail, EOTech-style holographic sight with circle-dot reticle, curved PMAG, ergonomic stippled grip, and adjustable CTR stock.
+  - License: CC0 (Public Domain)

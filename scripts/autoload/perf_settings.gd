@@ -19,6 +19,8 @@ var render_scale: float = 1.0
 var scaling_3d_mode: int = Viewport.SCALING_3D_MODE_BILINEAR
 var quality_preset: String = "HIGH"
 var auto_battery_saver: bool = true
+var min_render_scale: float = 0.70
+var max_render_scale: float = 1.0
 
 # Live states
 var is_on_battery: bool = false
@@ -36,6 +38,28 @@ func _ready() -> void:
 	load_settings()
 	apply_all()
 	_check_battery_state()
+
+
+func _process(delta: float) -> void:
+	if not dynamic_resolution_enabled or _is_in_menu or not _is_window_focused:
+		return
+	var target_fps: float = float(max_fps if max_fps > 0 else 144)
+	var target_time: float = 1.0 / target_fps
+	var current_fps: float = Performance.get_monitor(Performance.TIME_FPS)
+	if current_fps > 5.0:
+		var current_time: float = 1.0 / current_fps
+		if current_time > target_time * 1.08 and render_scale > min_render_scale:
+			# Frame time exceeding budget: drop render scale smoothly
+			render_scale = maxf(min_render_scale, render_scale - delta * 0.1)
+			var vp := get_viewport()
+			if vp:
+				vp.scaling_3d_scale = render_scale
+		elif current_time < target_time * 0.85 and render_scale < max_render_scale:
+			# Headroom available: restore full scan resolution
+			render_scale = minf(max_render_scale, render_scale + delta * 0.05)
+			var vp := get_viewport()
+			if vp:
+				vp.scaling_3d_scale = render_scale
 
 
 func _detect_monitor_defaults() -> void:
