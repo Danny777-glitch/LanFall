@@ -177,10 +177,11 @@ func apply_quality_preset(preset: String) -> void:
 			env.sdfgi_y_scale = 1
 			env.ssil_enabled = true
 			env.ssil_radius = 4.5
-			env.ssil_intensity = 0.8
+			env.ssil_intensity = 0.7
 			env.ssao_enabled = true
-			env.ssao_radius = 1.5
-			env.ssao_intensity = 1.8
+			env.ssao_radius = 1.4
+			env.ssao_intensity = 1.3
+			env.ssao_detail = 0.2
 			env.ssr_enabled = true
 			env.ssr_max_steps = 24
 			env.volumetric_fog_enabled = true
@@ -196,25 +197,26 @@ func apply_quality_preset(preset: String) -> void:
 			print("[Graphics] Applied preset: HIGH (RTX 3050 Target)")
 
 		"ULTRA":
-			# Maximum Visual Fidelity (stays safely under 4.0 GB VRAM ceiling)
+			# Maximum Visual Fidelity (smooth, cinematic, zero grain)
 			env.sdfgi_enabled = true
-			env.sdfgi_cascades = 6
-			env.sdfgi_min_cell_size = 0.20
-			env.sdfgi_bounce_feedback = 0.55
+			env.sdfgi_cascades = 4
+			env.sdfgi_min_cell_size = 0.25
+			env.sdfgi_bounce_feedback = 0.45
 			env.ssil_enabled = true
-			env.ssil_radius = 6.0
-			env.ssil_intensity = 1.2
+			env.ssil_radius = 5.0
+			env.ssil_intensity = 0.8
 			env.ssao_enabled = true
-			env.ssao_radius = 1.8
-			env.ssao_intensity = 2.4
+			env.ssao_radius = 1.5
+			env.ssao_intensity = 1.4
+			env.ssao_detail = 0.2
 			env.ssr_enabled = true
-			env.ssr_max_steps = 64
+			env.ssr_max_steps = 48
 			env.volumetric_fog_enabled = true
-			env.volumetric_fog_density = 0.012
+			env.volumetric_fog_density = 0.010
 			env.glow_enabled = true
-			env.glow_intensity = 0.35
+			env.glow_intensity = 0.25
 			if sun_node:
 				sun_node.directional_shadow_blend_splits = true
-				sun_node.shadow_blur = 1.6
+				sun_node.shadow_blur = 1.5
 				sun_node.directional_shadow_max_distance = 100.0
 			print("[Graphics] Applied preset: ULTRA (Max Fidelity)")

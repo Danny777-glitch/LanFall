@@ -46,12 +46,12 @@ var bookmarks: Dictionary = {
 	}
 }
 
-var output_prefix := "before_"
-var output_dir := "docs/shots/round3"
+var output_prefix := "smooth_"
+var output_dir := "docs/shots/round4"
 
 
 func _init() -> void:
-	var args := OS.get_cmdline_user_args()
+	var args := OS.get_cmdline_args() + OS.get_cmdline_user_args()
 	for a in args:
 		if a.begins_with("--prefix="):
 			output_prefix = a.trim_prefix("--prefix=")
