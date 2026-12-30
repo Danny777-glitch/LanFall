@@ -185,7 +185,7 @@ func apply_quality_preset(preset: String) -> void:
 			env.ssr_enabled = true
 			env.ssr_max_steps = 24
 			env.volumetric_fog_enabled = true
-			env.volumetric_fog_density = 0.008
+			env.volumetric_fog_density = 0.0009
 			env.volumetric_fog_length = 70.0
 			env.volumetric_fog_temporal_reprojection_enabled = true
 			env.glow_enabled = true
@@ -212,7 +212,7 @@ func apply_quality_preset(preset: String) -> void:
 			env.ssr_enabled = true
 			env.ssr_max_steps = 48
 			env.volumetric_fog_enabled = true
-			env.volumetric_fog_density = 0.010
+			env.volumetric_fog_density = 0.0012
 			env.glow_enabled = true
 			env.glow_intensity = 0.25
 			if sun_node:

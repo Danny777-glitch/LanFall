@@ -7,7 +7,6 @@
 [ext_resource type="Texture2D" path="res://assets/textures/pbr/stony_dirt_path_diff_1k.jpg" id="5_dirt_diff"]
 [ext_resource type="Texture2D" path="res://assets/textures/pbr/stony_dirt_path_nor_gl_1k.jpg" id="6_dirt_norm"]
 [ext_resource type="Texture2D" path="res://assets/textures/pbr/stony_dirt_path_rough_1k.jpg" id="7_dirt_rough"]
-[ext_resource type="Texture2D" path="res://assets/textures/farmland_overcast_4k.hdr" id="8_sky"]
 [ext_resource type="Texture2D" path="res://assets/textures/pbr_4k/asphalt_02/asphalt_02_diffuse_4k.jpg" id="asphalt_diff_4k"]
 [ext_resource type="Texture2D" path="res://assets/textures/pbr_4k/asphalt_02/asphalt_02_nor_gl_4k.jpg" id="asphalt_norm_4k"]
 [ext_resource type="Texture2D" path="res://assets/textures/pbr_4k/asphalt_02/asphalt_02_arm_4k.jpg" id="asphalt_arm_4k"]
@@ -28,19 +27,23 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/target_dummy.tscn" id="22_dummy"]
 [ext_resource type="PackedScene" path="res://scenes/maps/warehouse/spawn_point.tscn" id="23_spawn"]
 
-[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_1"]
-panorama = ExtResource("8_sky")
+[sub_resource type="ProceduralSkyMaterial" id="Sky_Overgrowth"]
+sky_top_color = Color(0.10, 0.39, 0.78, 1)
+sky_horizon_color = Color(0.72, 0.89, 1, 1)
+sky_curve = 0.18
+ground_horizon_color = Color(0.72, 0.89, 1, 1)
+ground_bottom_color = Color(0.36, 0.32, 0.28, 1)
 
 [sub_resource type="Sky" id="Sky_1"]
-sky_material = SubResource("PanoramaSkyMaterial_1")
+sky_material = SubResource("Sky_Overgrowth")
 
 [sub_resource type="Environment" id="Environment_BGMI"]
 background_mode = 2
 sky = SubResource("Sky_1")
-ambient_light_source = 3
-ambient_light_sky_contribution = 0.85
+ambient_light_source = 2
+ambient_light_sky_contribution = 0.25
 ambient_light_color = Color(0.88, 0.90, 0.94, 1)
-ambient_light_energy = 1.15
+ambient_light_energy = 0.62
 tonemap_mode = 3
 tonemap_exposure = 1.05
 ssr_enabled = true
@@ -65,7 +68,7 @@ glow_intensity = 0.25
 glow_bloom = 0.08
 glow_blend_mode = 1
 volumetric_fog_enabled = true
-volumetric_fog_density = 0.008
+volumetric_fog_density = 0.0009
 volumetric_fog_albedo = Color(0.82, 0.86, 0.92, 1)
 volumetric_fog_emission = Color(0.04, 0.05, 0.07, 1)
 volumetric_fog_anisotropy = 0.3
@@ -154,18 +157,27 @@ team = 2
 environment = SubResource("Environment_BGMI")
 
 [node name="Sun" type="DirectionalLight3D" parent="."] 
-transform = Transform3D(-0.766044, -0.321394, 0.55667, 0, 0.866025, 0.5, -0.642788, 0.383022, -0.663414, 0, 45, 0)
+position = Vector3(0,45,0)
+rotation_degrees = Vector3(-42, 39, 0)
 light_color = Color(1.0, 0.96, 0.90, 1)
-light_energy = 1.45
+light_energy = 1.75
 light_angular_distance = 1.2
 shadow_enabled = true
-shadow_bias = 0.015
+shadow_bias = 0.05
 directional_shadow_split_1 = 0.10
 directional_shadow_split_2 = 0.25
 directional_shadow_split_3 = 0.55
 directional_shadow_blend_splits = true
 directional_shadow_max_distance = 90.0
 shadow_blur = 1.4
+
+[node name="NorthFill" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-26, 185, 0)
+light_color = Color(1.0, 0.96, 0.88, 1)
+light_energy = 0.52
+light_specular = 0.0
+sky_mode = 1
+shadow_enabled = false
 
 [node name="Terrain" type="Node3D" parent="."] 
 
