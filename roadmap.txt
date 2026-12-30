@@ -1,0 +1,112 @@
+LAN FALL — OPERATION OVERGROWTH
+Development roadmap
+Last updated: 30 December 2026
+
+VISION
+Build an original stylized tactical LAN FPS environment inspired by the broad feel of colorful competitive shooters and abandoned military locations. Keep routes and cover easy to read during a match. Aim for smooth 1080p play on the college lab PCs, whose known specifications are an Intel Core i7-13700H, 16 GB RAM and a 1 TB SSD. The lab GPU is still unknown, so measure before choosing costly effects.
+
+CURRENT CHECKPOINT
+[done] Project work is on the operation-overgrowth branch.
+[done] Three environment concept directions were saved. Operation Overgrowth is selected.
+[done] Warehouse 07 received a teal metal facade, framed gable, trusses, clerestory windows, a 07 sign, vines, grass and small flowers.
+[done] Sky and fog were adjusted for clearer sightlines.
+[done] Warehouse doorway and side-wall collision probes passed.
+[done] Blender 5.3 portable was installed under Documents/Tools and tested in background mode.
+[done] First original supply-crate model was built in Blender, exported as GLB and integrated at the warehouse.
+[done] GitHub checkpoint exists on operation-overgrowth. The main branch remains the baseline.
+
+WORKFLOW
+1. Build assets in Blender with readable Python scripts and export GLB.
+2. Import into Godot with the intended material settings and gameplay collision.
+3. Place assets at the existing map scale and check player-height and overview views.
+4. Compare screenshots with the selected concept and inspect route readability.
+5. Check import messages, visual appearance, collision, draw calls and frame time.
+6. Save a Git checkpoint to operation-overgrowth after each verified milestone.
+Use Eco power mode and automatic fan control for Blender modelling. Keep previews small while iterating. Use the laptop RTX 4060 for development previews and check the college GPU separately before setting final effects.
+
+NEXT SESSION — SUPPLY CRATE FINISH
+[ ] Inspect the current Blender-built crate at player height and in a wider map view.
+[ ] Adjust wood color, weathering, painted depot markings, corner hardware and plank spacing to fit Warehouse 07.
+[ ] Check that crate stacks sit flush and keep their current collision footprint.
+[ ] Confirm Godot imports the GLB material colors as intended.
+[ ] Capture an in-game detail view and publish a verified GitHub checkpoint.
+
+PHASE 1 — CORE PROP LIBRARY
+[ ] Oil drum. Make a weathered red steel drum with rolled rims, ribs, a bung cap, restrained rust and optional yellow hazard marking.
+[ ] Military supply crate variants. Create closed, open and damaged forms that share the same wood and metal language.
+[ ] Timber pallet and stacked boards. Add readable plank construction and tidy silhouettes.
+[ ] Sandbags or low concrete barriers. Build fair cover that matches existing collision and lanes.
+[ ] Container. Create faded mustard or teal corrugated panels, corner posts, doors, locking bars and compact collision.
+[ ] For each prop, produce a Blender source script, GLB, Godot import settings and one close screenshot.
+
+PHASE 2 — WAREHOUSE EXTERIOR
+[ ] Review both long sides and both entrances at player height.
+[ ] Add restrained panel seams, bolts, gutters, downpipes, vents, lights and service details.
+[ ] Improve the threshold and loading-bay trim while preserving player clearance.
+[ ] Add selective paint wear and rust with clean silhouettes.
+[ ] Confirm the facade has no gaps, protrusions into the doorway or distracting clutter.
+
+PHASE 3 — TROPICAL PLANTS
+[ ] Build a small reusable set of stylized broad-leaf vine, ground grass, fern, shrub and tropical tree assets.
+[ ] Keep vegetation low around firing lanes and more concentrated at walls, fences and corners.
+[ ] Use inexpensive materials and instancing for repeated plants.
+[ ] Inspect shadows, clipping, transparency sorting and visibility at competitive distance.
+
+PHASE 4 — GROUND AND BUILDINGS
+[ ] Improve cracked concrete, worn yellow lane paint, soil edges and subtle weeds.
+[ ] Make spawn-compound buildings feel intentional and locally grounded, with cream plaster, terracotta roofs, simple windows and restrained damage.
+[ ] Check that roofs, walls and props align and that materials retain sensible scale.
+[ ] Add selected yard landmarks such as a watch post, signal mast and water tank if they support navigation.
+
+PHASE 5 — MAP COMPOSITION
+[ ] Review the map from both team spawns, center lanes, flank paths, warehouse interior and elevated overview.
+[ ] Preserve symmetry and cover fairness where the current game mode requires it.
+[ ] Fix blocked sightlines, awkward gaps, floating objects, uneven ground contact and accidental hiding spots.
+[ ] Add a small amount of narrative detail at useful landmarks without crowding the play area.
+
+PHASE 6 — LIGHTING AND MATERIALS
+[ ] Tune warm daylight and cool shadows for readable player silhouettes.
+[ ] Keep distant haze subtle and avoid washing out contrast.
+[ ] Compare the LOW, MEDIUM, HIGH and ULTRA presets after scene changes.
+[ ] Test exposure and shadows on the laptop and on a lab PC or a comparable integrated GPU.
+[ ] Keep high-cost effects optional where lab performance needs it.
+
+PHASE 7 — PERFORMANCE AND MULTIPLAYER
+[ ] Measure representative 1080p frame times and memory with the actual college lab GPU.
+[ ] Check texture sizes, shadow cost, plant counts, visible object count and draw calls.
+[ ] Keep detail assets low-poly and share meshes/materials where practical.
+[ ] Run a two-machine LAN session and check spawn visibility, collisions, cover and frame stability.
+[ ] Recheck solo practice, bots, target dummies, HUD and respawn behavior after map changes.
+
+PHASE 8 — FINAL POLISH AND HANDOFF
+[ ] Capture consistent before-and-after images at player height and from an overview.
+[ ] Resolve Godot parse, import and runtime errors.
+[ ] Verify every new prop has usable collision and a sensible scale.
+[ ] Record target PC specs and observed performance.
+[ ] Publish a final tested checkpoint on operation-overgrowth and prepare a build only after the project is stable.
+
+QUALITY CHECK FOR EACH CHANGE
+[ ] The shape fits the selected Operation Overgrowth concept.
+[ ] The asset reads clearly in the actual game camera.
+[ ] Materials have consistent texture scale and believable colors.
+[ ] The object rests correctly on the ground and aligns with neighboring geometry.
+[ ] Gameplay paths and cover remain fair and readable.
+[ ] Collision matches the visible asset.
+[ ] The Godot output was inspected after the latest change.
+[ ] The verified files were committed to GitHub.
+
+ORDER OF WORK
+1. Finish and inspect the supply crate.
+2. Make and integrate the weathered red oil drum.
+3. Make pallet and timber props.
+4. Improve the container and its details.
+5. Detail the warehouse shell and entrances.
+6. Add plants in controlled groups.
+7. Refine spawn buildings, ground and landmarks.
+8. Tune lighting and test performance.
+9. Test LAN play and polish.
+
+DECISIONS TO CONFIRM LATER
+- College lab graphics hardware and its available graphics presets.
+- Whether the red drum should use a yellow hazard stripe, a faded military stencil or both.
+- Which existing map areas Danny wants to prioritize after the warehouse.
