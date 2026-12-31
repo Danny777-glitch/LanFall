@@ -6,12 +6,12 @@ extends Node3D
 const PLAYER_SCENE = preload("res://scenes/player/player.tscn")
 
 const SPAWN_POINTS: Array[Dictionary] = [
-	{ "pos": Vector3(-4.0, 0.05, 36.0), "rot_y": deg_to_rad(180.0), "team": 1 },   # Team 1 South Mid-Left (Covered by Warehouse South Wall)
-	{ "pos": Vector3(4.0, 0.05, -36.0), "rot_y": 0.0, "team": 2 },                # Team 2 North Mid-Right (Covered by Warehouse North Wall)
-	{ "pos": Vector3(-6.5, 0.05, 36.0), "rot_y": deg_to_rad(180.0), "team": 1 },  # Team 1 South West Flank
-	{ "pos": Vector3(6.5, 0.05, -36.0), "rot_y": 0.0, "team": 2 },                # Team 2 North East Flank
-	{ "pos": Vector3(16.5, 0.05, 36.0), "rot_y": deg_to_rad(180.0), "team": 1 },  # Team 1 South East Rail Flank
-	{ "pos": Vector3(-16.5, 0.05, -36.0), "rot_y": 0.0, "team": 2 },              # Team 2 North West Pergola Flank
+	{ "pos": Vector3(-4.0, 0.05, 36.0), "rot_y": 0.0, "team": 1 },   # Team 1 South Mid-Left (Covered by Warehouse South Wall)
+	{ "pos": Vector3(4.0, 0.05, -36.0), "rot_y": PI, "team": 2 },                # Team 2 North Mid-Right (Covered by Warehouse North Wall)
+	{ "pos": Vector3(-6.5, 0.05, 36.0), "rot_y": 0.0, "team": 1 },  # Team 1 South West Flank
+	{ "pos": Vector3(6.5, 0.05, -36.0), "rot_y": PI, "team": 2 },                # Team 2 North East Flank
+	{ "pos": Vector3(16.5, 0.05, 36.0), "rot_y": 0.0, "team": 1 },  # Team 1 South East Rail Flank
+	{ "pos": Vector3(-16.5, 0.05, -36.0), "rot_y": PI, "team": 2 },              # Team 2 North West Pergola Flank
 ]
 
 const SPAWN_PROTECTION_DURATION := 3.0
