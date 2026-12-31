@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://scenes/maps/warehouse/warehouse_map.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/textures/pbr_4k/sparse_grass/sparse_grass_diffuse_2k.jpg" id="2_grass_diff"]
 [ext_resource type="Texture2D" path="res://assets/textures/pbr/stony_dirt_path_diff_1k.jpg" id="5_dirt_diff"]
-[ext_resource type="Texture2D" path="res://assets/textures/pbr_4k/asphalt_02/asphalt_02_diffuse_4k.jpg" id="asphalt_diff_4k"]
+[ext_resource type="Texture2D" path="res://assets/textures/pbr/asphalt_02_diff_1k.jpg" id="asphalt_diff_1k"]
 
 [ext_resource type="PackedScene" path="res://scenes/maps/warehouse/props/bgmi_tdm_warehouse.tscn" id="9_warehouse"]
 [ext_resource type="PackedScene" path="res://scenes/maps/warehouse/props/bgmi_spawn_sheds.tscn" id="10_spawnsheds"]
@@ -80,7 +80,7 @@ noise = SubResource("WeatherNoise")
 [sub_resource type="ShaderMaterial" id="Mat_GrassTerrain"]
 shader = ExtResource("yard_shader")
 shader_parameter/grass = ExtResource("2_grass_diff")
-shader_parameter/paving = ExtResource("asphalt_diff_4k")
+shader_parameter/paving = ExtResource("asphalt_diff_1k")
 shader_parameter/earth = ExtResource("5_dirt_diff")
 shader_parameter/weather = SubResource("WeatherMap")
 

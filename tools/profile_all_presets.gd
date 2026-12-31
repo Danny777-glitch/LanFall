@@ -14,6 +14,10 @@ func _run_profiler() -> void:
 	var packed := load("res://scenes/maps/warehouse/warehouse_map.tscn")
 	var map_node: Node3D = packed.instantiate()
 	root.add_child(map_node)
+	current_scene = map_node
+	# Ignore mouse motion when the benchmark window opens or resizes.
+	map_node.get_node("Players/Player_1").set_process_unhandled_input(false)
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 	var presets := ["LOW", "MEDIUM", "HIGH", "ULTRA"]
 	var results := {}

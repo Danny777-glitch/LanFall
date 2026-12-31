@@ -7,6 +7,7 @@
 # ============================================================================
 extends Node3D
 
+static var quick_start_consumed := false
 const MAP_SCENE_PATH = "res://scenes/maps/warehouse/warehouse_map.tscn"
 
 # 3D Node References
@@ -78,7 +79,7 @@ func _ready() -> void:
 	_setup_network_ui()
 	_setup_inventory_tabs()
 	if mode_label:
-		mode_label.text = "MAP: WAREHOUSE // 4v4 TDM"
+		mode_label.text = "WAREHOUSE 07  /  PRACTICE"
 
 	# Connect Primary Buttons
 	start_btn.pressed.connect(_on_start_pressed)
@@ -109,6 +110,10 @@ func _ready() -> void:
 	# Refresh 3D model
 	if character_model and character_model.has_method("apply_from_profile"):
 		character_model.apply_from_profile()
+
+	if not quick_start_consumed and "--practice" in OS.get_cmdline_user_args():
+		quick_start_consumed = true
+		_on_start_pressed.call_deferred()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -150,7 +155,7 @@ func _update_profile_ui() -> void:
 	var wp_info = prof.WEAPONS_CATALOG[wp_idx]
 	var skin_info = prof.WEAPON_SKINS[skin_idx]
 	if mode_label:
-		mode_label.text = "HAVEN FALL // %s (%s)" % [wp_info["name"], skin_info["name"]]
+		mode_label.text = "07  /  %s (%s)" % [wp_info["name"], skin_info["name"]]
 
 
 func _on_profile_updated() -> void:

@@ -1,12 +1,12 @@
 [gd_scene load_steps=20 format=3 uid="uid://bgmi_warehouse_pbr_001"]
 
 [ext_resource type="Script" path="res://scenes/maps/warehouse/props/warehouse_07.gd" id="07"]
-[ext_resource type="Texture2D" path="res://assets/textures/pbr_4k/corrugated_iron_02/corrugated_iron_02_diffuse_4k.jpg" id="1_siding_diff"]
-[ext_resource type="Texture2D" path="res://assets/textures/pbr_4k/corrugated_iron_02/corrugated_iron_02_nor_gl_4k.jpg" id="2_siding_norm"]
-[ext_resource type="Texture2D" path="res://assets/textures/pbr_4k/corrugated_iron_02/corrugated_iron_02_arm_4k.jpg" id="3_siding_rough"]
+[ext_resource type="Texture2D" path="res://assets/textures/pbr/corrugated_iron_02_diff_1k.jpg" id="1_siding_diff"]
+[ext_resource type="Texture2D" path="res://assets/textures/pbr/corrugated_iron_02_nor_gl_1k.jpg" id="2_siding_norm"]
+[ext_resource type="Texture2D" path="res://assets/textures/pbr/corrugated_iron_02_rough_1k.jpg" id="3_siding_rough"]
 [ext_resource type="Texture2D" path="res://assets/textures/pbr_4k/dirty_concrete/dirty_concrete_diffuse_4k.jpg" id="4_concrete_diff"]
-[ext_resource type="Texture2D" path="res://assets/textures/pbr_4k/dirty_concrete/dirty_concrete_nor_gl_4k.jpg" id="5_concrete_norm"]
-[ext_resource type="Texture2D" path="res://assets/textures/pbr_4k/dirty_concrete/dirty_concrete_arm_4k.jpg" id="6_concrete_rough"]
+[ext_resource type="Texture2D" path="res://assets/textures/pbr/dirty_concrete_nor_gl_1k.jpg" id="5_concrete_norm"]
+[ext_resource type="Texture2D" path="res://assets/textures/pbr/dirty_concrete_rough_1k.jpg" id="6_concrete_rough"]
 [ext_resource type="PackedScene" path="res://assets/models/overgrowth/supply_crate.glb" id="indoor_crate"]
 [ext_resource type="PackedScene" path="res://assets/models/overgrowth/oil_drum.glb" id="9_barrel_model"]
 [ext_resource type="PackedScene" path="res://assets/models/hanging_industrial_lamp/hanging_industrial_lamp.gltf" id="10_lamp_model"]
@@ -20,11 +20,8 @@ albedo_texture = ExtResource("4_concrete_diff")
 normal_enabled = true
 normal_texture = ExtResource("5_concrete_norm")
 roughness_texture = ExtResource("6_concrete_rough")
-roughness_texture_channel = 1
+roughness_texture_channel = 0
 roughness = 0.85
-ao_enabled = true
-ao_texture = ExtResource("6_concrete_rough")
-ao_texture_channel = 0
 uv1_scale = Vector3(0.15, 0.15, 0.15)
 uv1_triplanar = true
 
@@ -40,12 +37,9 @@ albedo_texture = ExtResource("1_siding_diff")
 normal_enabled = true
 normal_texture = ExtResource("2_siding_norm")
 roughness_texture = ExtResource("3_siding_rough")
-roughness_texture_channel = 1
+roughness_texture_channel = 0
 metallic = 0.15
 roughness = 0.55
-ao_enabled = true
-ao_texture = ExtResource("3_siding_rough")
-ao_texture_channel = 0
 uv1_scale = Vector3(0.5, 0.5, 0.5)
 uv1_triplanar = true
 
