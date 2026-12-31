@@ -1,6 +1,6 @@
 LAN FALL — OPERATION OVERGROWTH
 Development roadmap
-Last updated: 30 December 2026
+Last updated: 31 December 2026
 
 VISION
 Build an original stylized tactical LAN FPS environment inspired by the broad feel of colorful competitive shooters and abandoned military locations. Keep routes and cover easy to read during a match. Aim for smooth 1080p play on the college lab PCs, whose known specifications are an Intel Core i7-13700H, 16 GB RAM and a 1 TB SSD. The lab GPU is still unknown, so measure before choosing costly effects.
@@ -32,7 +32,7 @@ NEXT SESSION — SUPPLY CRATE FINISH
 [ ] Capture an in-game detail view and publish a verified GitHub checkpoint.
 
 PHASE 1 — CORE PROP LIBRARY
-[ ] Oil drum. Make a weathered red steel drum with rolled rims, ribs, a bung cap, restrained rust and optional yellow hazard marking.
+[done] Red drums at both indoor crate piles. Checked floor placement and cylinder hits in solo practice. Left pile is in deep shadow.
 [ ] Military supply crate variants. Create closed, open and damaged forms that share the same wood and metal language.
 [ ] Timber pallet and stacked boards. Add readable plank construction and tidy silhouettes.
 [ ] Sandbags or low concrete barriers. Build fair cover that matches existing collision and lanes.
@@ -97,7 +97,7 @@ QUALITY CHECK FOR EACH CHANGE
 
 ORDER OF WORK
 1. Finish and inspect the supply crate.
-2. Make and integrate the weathered red oil drum.
+2. Red drum complete. Review shadow contrast during the lighting pass.
 3. Make pallet and timber props.
 4. Improve the container and its details.
 5. Detail the warehouse shell and entrances.
@@ -108,5 +108,5 @@ ORDER OF WORK
 
 DECISIONS TO CONFIRM LATER
 - College lab graphics hardware and its available graphics presets.
-- Whether the red drum should use a yellow hazard stripe, a faded military stencil or both.
+- Red drum currently uses a double yellow stripe.
 - Which existing map areas Danny wants to prioritize after the warehouse.

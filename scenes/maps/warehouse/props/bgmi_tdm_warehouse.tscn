@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://bgmi_warehouse_pbr_001"]
+[gd_scene load_steps=20 format=3 uid="uid://bgmi_warehouse_pbr_001"]
 
 [ext_resource type="Script" path="res://scenes/maps/warehouse/props/warehouse_07.gd" id="07"]
 [ext_resource type="Texture2D" path="res://assets/textures/pbr_4k/corrugated_iron_02/corrugated_iron_02_diffuse_4k.jpg" id="1_siding_diff"]
@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" path="res://assets/textures/pbr_4k/dirty_concrete/dirty_concrete_arm_4k.jpg" id="6_concrete_rough"]
 [ext_resource type="PackedScene" path="res://assets/models/wooden_military_crate/wooden_military_crate.gltf" id="7_crate_model"]
 [ext_resource type="PackedScene" path="res://assets/models/old_military_crate/old_military_crate.gltf" id="8_oldcrate_model"]
-[ext_resource type="PackedScene" path="res://assets/models/Barrel_01/Barrel_01.gltf" id="9_barrel_model"]
+[ext_resource type="PackedScene" path="res://assets/models/overgrowth/oil_drum.glb" id="9_barrel_model"]
 [ext_resource type="PackedScene" path="res://assets/models/hanging_industrial_lamp/hanging_industrial_lamp.gltf" id="10_lamp_model"]
 
 [sub_resource type="StandardMaterial3D" id="Mat_WarehouseSiding"]
@@ -87,6 +87,10 @@ size = Vector3(5.5, 7.0, 0.4)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_SideWallSegment"]
 size = Vector3(0.4, 7.0, 12.0)
+
+[sub_resource type="CylinderShape3D" id="DrumCollision"]
+radius = 0.35
+height = 1.0
 
 [node name="BGMI_TDM_Warehouse" type="StaticBody3D"]
 
@@ -239,7 +243,11 @@ transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, -4.2, 0, -2.5)
 transform = Transform3D(1.159111, 0, 0.310583, 0, 1.2, 0, -0.310583, 0, 1.159111, -4.2, 0.56, -2.5)
 
 [node name="BarrelL1" parent="." instance=ExtResource("9_barrel_model")]
-transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, -5.5, 0, -2.2)
+position = Vector3(-5.5, 0.045, -2.2)
+
+[node name="DrumCollisionL" type="CollisionShape3D" parent="."]
+position = Vector3(-5.5, 0.545, -2.2)
+shape = SubResource("DrumCollision")
 
 [node name="CrateStackR1" parent="." instance=ExtResource("7_crate_model")]
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 4.2, 0, 2.5)
@@ -248,7 +256,11 @@ transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 4.2, 0, 2.5)
 transform = Transform3D(1.159111, 0, -0.310583, 0, 1.2, 0, 0.310583, 0, 1.159111, 4.2, 0.56, 2.5)
 
 [node name="BarrelR1" parent="." instance=ExtResource("9_barrel_model")]
-transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 5.5, 0, 2.2)
+position = Vector3(5.5, 0.045, 2.2)
+
+[node name="DrumCollisionR" type="CollisionShape3D" parent="."]
+position = Vector3(5.5, 0.545, 2.2)
+shape = SubResource("DrumCollision")
 
 [node name="Warehouse07" type="MeshInstance3D" parent="."]
 script = ExtResource("07")
