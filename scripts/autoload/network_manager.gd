@@ -11,6 +11,9 @@ const MAX_PLAYERS: int = 8
 
 signal player_connected(peer_id: int, player_data: Dictionary)
 signal player_disconnected(peer_id: int)
+signal replica_ready(owner_id: int, viewer_id: int)
+var viewers: Dictionary = {}
+
 signal server_created()
 signal server_joined()
 signal connection_failed()
@@ -40,7 +43,7 @@ func host_game(player_name: String, port: int = DEFAULT_PORT) -> Error:
 		local_player_name = "HOST_OP"
 
 	var peer := ENetMultiplayerPeer.new()
-	var err := peer.create_server(port, MAX_PLAYERS)
+	var err := peer.create_server(port, MAX_PLAYERS - 1)
 	if err != OK:
 		push_error("Failed to host on port %d: %s" % [port, error_string(err)])
 		return err
@@ -52,6 +55,7 @@ func host_game(player_name: String, port: int = DEFAULT_PORT) -> Error:
 
 	# Register host (peer ID 1)
 	players[1] = {
+		"spawn_slot": 0,
 		"name": local_player_name,
 		"kills": 0,
 		"deaths": 0,
@@ -108,6 +112,7 @@ func disconnect_game() -> void:
 		multiplayer.multiplayer_peer.close()
 		multiplayer.multiplayer_peer = null
 
+	viewers.clear()
 	is_multiplayer_active = false
 	is_server = false
 	players.clear()
@@ -122,6 +127,9 @@ func _on_peer_connected(id: int) -> void:
 
 ## Peer disconnected handler
 func _on_peer_disconnected(id: int) -> void:
+	viewers.erase(id)
+	for ids in viewers.values():
+		ids.erase(id)
 	if players.has(id):
 		var p_name: String = players[id].get("name", "Operative")
 		players.erase(id)
@@ -132,10 +140,8 @@ func _on_peer_disconnected(id: int) -> void:
 
 ## Client successfully connected to server
 func _on_connected_to_server() -> void:
-	var my_id := multiplayer.get_unique_id()
 	# Register self with the server
-	rpc_id(1, "_register_player", my_id, local_player_name)
-	server_joined.emit()
+	rpc_id(1, "_register_player", local_player_name)
 
 
 ## Client failed to connect
@@ -151,12 +157,18 @@ func _on_server_disconnected() -> void:
 
 
 ## Server registers a player and broadcasts to all
-@rpc("any_peer", "call_local", "reliable")
-func _register_player(id: int, p_name: String) -> void:
-	if not is_server:
+@rpc("any_peer", "call_remote", "reliable")
+func _register_player(p_name: String) -> void:
+	var id := multiplayer.get_remote_sender_id()
+	if not is_server or players.has(id):
 		return
 
+	var occupied := players.values().map(func(data): return data.spawn_slot)
+	var slot := 0
+	while slot in occupied:
+		slot += 1
 	players[id] = {
+		"spawn_slot": slot,
 		"name": p_name,
 		"kills": 0,
 		"deaths": 0,
@@ -169,10 +181,29 @@ func _register_player(id: int, p_name: String) -> void:
 
 
 ## Sync entire player list to client
-@rpc("authority", "call_local", "reliable")
+@rpc("authority", "call_remote", "reliable")
 func _sync_all_players(synced_players: Dictionary) -> void:
+	var previous := players
 	players = synced_players
+	for id in players:
+		if not previous.has(id):
+			player_connected.emit(id, players[id])
 	player_list_updated.emit()
+	var local_id := multiplayer.get_unique_id()
+	if players.has(local_id) and not previous.has(local_id):
+		server_joined.emit()
+
+
+# A connected peer may still be loading the map. Only send player RPCs
+# after the recipient confirms that the corresponding node exists.
+@rpc("any_peer", "call_remote", "reliable")
+func acknowledge_replica(owner_id: int) -> void:
+	var viewer := multiplayer.get_remote_sender_id()
+	if not viewers.has(owner_id):
+		viewers[owner_id] = []
+	if not viewers[owner_id].has(viewer):
+		viewers[owner_id].append(viewer)
+		replica_ready.emit(owner_id, viewer)
 
 
 ## Update score (Kill/Death) across network

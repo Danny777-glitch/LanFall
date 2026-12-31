@@ -415,7 +415,8 @@ func _physics_process(delta: float) -> void:
 			net_sync_timer += delta
 			if net_sync_timer >= NET_SYNC_INTERVAL:
 				net_sync_timer = 0.0
-				rpc("sync_transform", global_position, rotation.y, head.rotation.x, is_crouching)
+				for viewer in net.viewers.get(peer_id, []):
+					rpc_id(viewer, "sync_transform", global_position, rotation.y, head.rotation.x, is_crouching)
 	else:
 		# Interpolate remote peer transform
 		global_position = global_position.lerp(target_pos, 18.0 * delta)
@@ -573,7 +574,8 @@ func _shoot() -> void:
 	# Broadcast shot effects to peers
 	var net := _get_net_mgr()
 	if net and net.get("is_multiplayer_active"):
-		rpc("rpc_fire_fx", muzzle_pos, hit_target, active_weapon_index)
+		for viewer in net.viewers.get(peer_id, []):
+			rpc_id(viewer, "rpc_fire_fx", muzzle_pos, hit_target, active_weapon_index)
 
 
 func _perform_knife_attack(is_heavy: bool) -> void:
@@ -753,7 +755,9 @@ func _switch_weapon(new_index: int) -> void:
 
 	var net := _get_net_mgr()
 	if net and net.get("is_multiplayer_active"):
-		rpc("rpc_set_active_weapon", new_index)
+		for viewer in net.viewers.get(peer_id, []):
+			rpc_id(viewer, "rpc_set_active_weapon", new_index)
+		rpc_set_active_weapon(new_index)
 
 	var cur_w := get_current_weapon()
 	if cur_w and cur_w.node:
@@ -803,7 +807,9 @@ func take_damage(amount: int) -> void:
 func take_damage_with_attacker(amount: int, attacker_name: String, attacker_id: int) -> void:
 	var net := _get_net_mgr()
 	if net and net.get("is_multiplayer_active"):
-		rpc("rpc_apply_damage", amount, attacker_name, attacker_id)
+		for viewer in net.viewers.get(peer_id, []):
+			rpc_id(viewer, "rpc_apply_damage", amount, attacker_name, attacker_id)
+		rpc_apply_damage(amount, attacker_name, attacker_id)
 	else:
 		_apply_damage_internal(amount, attacker_name, attacker_id)
 
@@ -885,7 +891,9 @@ func _throw_smoke() -> void:
 
 	var net := _get_net_mgr()
 	if net and net.get("is_multiplayer_active"):
-		rpc("rpc_spawn_smoke", throw_pos, throw_impulse)
+		for viewer in net.viewers.get(peer_id, []):
+			rpc_id(viewer, "rpc_spawn_smoke", throw_pos, throw_impulse)
+		rpc_spawn_smoke(throw_pos, throw_impulse)
 	else:
 		_spawn_smoke_local(throw_pos, throw_impulse)
 
@@ -955,10 +963,18 @@ func _apply_profile_customization() -> void:
 	# 3. Equip the chosen weapon
 	_select_weapon(clamp(starting_wp_idx, 0, weapons.size() - 1))
 
-	# 4. If in LAN multiplayer, broadcast customization to peers
 	var net := _get_net_mgr()
-	if net and net.get("is_multiplayer_active"):
-		rpc("rpc_sync_customization", prof.get_customization_dictionary())
+	if net and net.is_multiplayer_active:
+		net.replica_ready.connect(_send_loadout)
+		for viewer in net.viewers.get(peer_id, []):
+			_send_loadout(peer_id, viewer)
+
+
+func _send_loadout(owner_id: int, viewer: int) -> void:
+	if owner_id == peer_id and is_local_player:
+		var prof := get_node("/root/ProfileManager")
+		rpc_id(viewer, "rpc_sync_customization", prof.get_customization_dictionary())
+		rpc_id(viewer, "rpc_set_active_weapon", active_weapon_index)
 
 
 func _apply_weapon_skin_to_node(w_node: Node3D, skin: Dictionary, visor_col: Color) -> void:

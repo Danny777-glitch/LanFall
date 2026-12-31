@@ -338,6 +338,10 @@ func _setup_network_ui() -> void:
 
 	host_btn.pressed.connect(_on_host_pressed)
 	join_btn.pressed.connect(_on_join_pressed)
+	var network = _get_net_mgr()
+	if network:
+		network.server_joined.connect(_launch_map)
+		network.connection_failed.connect(_on_join_failed)
 	close_lan_btn.pressed.connect(func(): lan_dialog.visible = false)
 
 
@@ -402,9 +406,12 @@ func _on_join_pressed() -> void:
 			status_label.text = "CONNECTION FAILED: %s" % error_string(err)
 			status_label.modulate = Color(1.0, 0.3, 0.3)
 			join_btn.disabled = false
-		else:
-			net.server_joined.connect(func():
-				_launch_map()
-			)
+
 	else:
 		_launch_map()
+
+
+func _on_join_failed() -> void:
+	join_btn.disabled = false
+	status_label.text = "CONNECTION FAILED. CHECK THE HOST IP AND TRY AGAIN."
+	status_label.modulate = Color(1.0, 0.3, 0.3)

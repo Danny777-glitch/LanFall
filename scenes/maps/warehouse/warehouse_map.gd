@@ -12,6 +12,8 @@ const SPAWN_POINTS: Array[Dictionary] = [
 	{ "pos": Vector3(6.5, 0.05, -36.0), "rot_y": PI, "team": 2 },                # Team 2 North East Flank
 	{ "pos": Vector3(16.5, 0.05, 36.0), "rot_y": 0.0, "team": 1 },  # Team 1 South East Rail Flank
 	{ "pos": Vector3(-16.5, 0.05, -36.0), "rot_y": PI, "team": 2 },              # Team 2 North West Pergola Flank
+	{ "pos": Vector3(14.0, 0.05, 36.0), "rot_y": 0.0, "team": 1 },
+	{ "pos": Vector3(-14.0, 0.05, -36.0), "rot_y": PI, "team": 2 },
 ]
 
 const SPAWN_PROTECTION_DURATION := 3.0
@@ -27,6 +29,7 @@ func _get_net_mgr() -> Node:
 func _ready() -> void:
 	var net := _get_net_mgr()
 	if net and net.get("is_multiplayer_active"):
+		net.server_disconnected.connect(_return_to_lobby)
 		# In multiplayer: clear pre-placed player and spawn per-peer players
 		var static_player = get_node_or_null("Player")
 		if static_player:
@@ -53,6 +56,12 @@ func _ready() -> void:
 		apply_quality_preset(perf.quality_preset)
 
 
+func _return_to_lobby() -> void:
+	get_tree().paused = false
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	get_tree().change_scene_to_file.call_deferred("res://scenes/ui/lobby_menu.tscn")
+
+
 func _spawn_player(peer_id: int) -> void:
 	if not players_container:
 		return
@@ -66,13 +75,15 @@ func _spawn_player(peer_id: int) -> void:
 	player_inst.peer_id = peer_id
 	player_inst.set_multiplayer_authority(peer_id)
 
-	# Assign spawn point based on peer index
-	var spawn_idx := (peer_id - 1) % SPAWN_POINTS.size()
+	var net := _get_net_mgr()
+	var spawn_idx: int = net.players[peer_id].spawn_slot if net and net.is_multiplayer_active else 0
 	var spawn_data: Dictionary = SPAWN_POINTS[spawn_idx]
 	player_inst.position = spawn_data["pos"]
 	player_inst.rotation.y = spawn_data["rot_y"]
 
 	players_container.add_child(player_inst)
+	if net and net.is_multiplayer_active:
+		net.rpc("acknowledge_replica", peer_id)
 	print("[TestMap] Spawned player node for peer %d at %s facing %s" % [peer_id, player_inst.position, player_inst.rotation.y])
 
 	# Spawn protection: 3 seconds of invulnerability
@@ -101,6 +112,9 @@ func _apply_spawn_protection(player: Node) -> void:
 
 func _on_network_player_connected(peer_id: int, _player_data: Dictionary) -> void:
 	_spawn_player(peer_id)
+	for actor in players_container.get_children():
+		if actor.peer_id != peer_id:
+			_get_net_mgr().rpc_id(peer_id, "acknowledge_replica", actor.peer_id)
 
 
 func _on_network_player_disconnected(peer_id: int) -> void:
