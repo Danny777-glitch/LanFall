@@ -13,6 +13,9 @@ func capture():
     var cam = Camera3D.new()
     root.add_child(cam)
     cam.make_current()
+    # Free camera captures would otherwise show a floating first-person weapon.
+    for player in scene.get_node("Players").get_children():
+        player.hide()
     cam.fov = 54
     var prefix = OS.get_cmdline_user_args()[0]
     var views = {

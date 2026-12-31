@@ -47,6 +47,10 @@ func scatter(label: String, mesh: Mesh, transforms: Array, shadows: bool):
 
 func build_hills():
     brush.begin(Mesh.PRIMITIVE_TRIANGLES)
+    # Extend the ground past the fence under the distant skyline.
+    var grass := Color("568143")
+    triangle(Vector3(-125,-0.25,-125), Vector3(125,-0.25,-125), Vector3(125,-0.25,125),grass)
+    triangle(Vector3(-125,-0.25,-125), Vector3(125,-0.25,125), Vector3(-125,-0.25,125),grass)
     for layer in 3:
         var tint = [Color("417466"),Color("619597"),Color("91b6c4")][layer]
         var distance := 105.0 + layer*55.0
@@ -112,6 +116,8 @@ func build_groves():
         for x in range(-24,25,8):
             placements.append(plant(Vector3(x,0,side*60),0.86,1.46))
         for z in range(-55,57,7):
+            if abs(abs(z)-42) < 11:
+                continue
             placements.append(plant(Vector3(side*40,0,z),0.74,1.85))
     scatter("Canopy",finish(),placements,true)
 
@@ -140,6 +146,13 @@ func build_groundcover():
             clumps.append(plant(Vector3(s*rng.randf_range(8.41,9.03),0,z),0.45,1.15))
         for i in 72:
             clumps.append(plant(Vector3(s*rng.randf_range(-9.8,-5.4),0,s*rng.randf_range(22.5,23.22)),0.38,0.89))
+        for i in 130:
+            var offset := rng.randf_range(-3.15,3.15)
+            var edge := rng.randf_range(1.37,1.77)
+            if offset < 1.0:
+                clumps.append(plant(Vector3(s*(-6.5+offset),0,s*(24.5+edge)),0.3,0.83))
+            var band := rng.randf_range(11.4,11.95)
+            clumps.append(plant(Vector3(s*band,0,rng.randf_range(40.2,47.7)),0.47,1.26))
         for i in 95:
             var x := rng.randf_range(11.0,17.9)
             clumps.append(plant(Vector3(x,0,s*rng.randf_range(10.97,11.42)),0.35,1.07))

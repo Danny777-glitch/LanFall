@@ -1,63 +1,14 @@
-[gd_scene load_steps=9 format=3 uid="uid://bgmi_backdrop_villa_pbr_001"]
+[gd_scene load_steps=3 format=3 uid="uid://bgmi_backdrop_villa_pbr_001"]
 
-[ext_resource type="Texture2D" path="res://assets/textures/villa_facade_albedo.png" id="1_facade"]
-[ext_resource type="Texture2D" path="res://assets/textures/villa_facade_normal.png" id="2_facade_norm"]
-[ext_resource type="Texture2D" path="res://assets/textures/pbr_4k/clay_roof_tiles_02/clay_roof_tiles_02_diffuse_4k.jpg" id="3_roof_diff"]
-[ext_resource type="Texture2D" path="res://assets/textures/pbr_4k/clay_roof_tiles_02/clay_roof_tiles_02_nor_gl_4k.jpg" id="4_roof_norm"]
-[ext_resource type="Texture2D" path="res://assets/textures/pbr_4k/clay_roof_tiles_02/clay_roof_tiles_02_arm_4k.jpg" id="5_roof_rough"]
+[ext_resource type="PackedScene" path="res://assets/models/overgrowth/yard_villa.glb" id="house"]
 
-[sub_resource type="StandardMaterial3D" id="Mat_VillaWalls"]
-albedo_texture = ExtResource("1_facade")
-normal_enabled = true
-normal_texture = ExtResource("2_facade_norm")
-roughness = 0.75
-uv1_scale = Vector3(2, 2, 1)
-
-[sub_resource type="StandardMaterial3D" id="Mat_VillaRoof"]
-albedo_texture = ExtResource("3_roof_diff")
-normal_enabled = true
-normal_texture = ExtResource("4_roof_norm")
-roughness_texture = ExtResource("5_roof_rough")
-roughness_texture_channel = 1
-roughness = 0.72
-ao_enabled = true
-ao_texture = ExtResource("5_roof_rough")
-ao_texture_channel = 0
-uv1_scale = Vector3(4, 3, 1)
-
-[sub_resource type="BoxShape3D" id="Col_Villa"]
-size = Vector3(18.0, 9.0, 12.0)
-
-[sub_resource type="BoxMesh" id="Mesh_VillaBody"]
-material = SubResource("Mat_VillaWalls")
-size = Vector3(18.0, 6.0, 12.0)
-
-[sub_resource type="BoxMesh" id="Mesh_RoofSlope"]
-material = SubResource("Mat_VillaRoof")
-size = Vector3(19.0, 0.35, 6.8)
-
-[sub_resource type="BoxMesh" id="Mesh_RidgeCap"]
-material = SubResource("Mat_VillaRoof")
-size = Vector3(19.2, 0.3, 0.6)
+[sub_resource type="BoxShape3D" id="building"]
+size = Vector3(18,8,12)
 
 [node name="BGMI_BackdropVilla" type="StaticBody3D"]
 
 [node name="Collision" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 0)
-shape = SubResource("Col_Villa")
+position = Vector3(0,4,0)
+shape = SubResource("building")
 
-[node name="MainBuilding" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.0, 0)
-mesh = SubResource("Mesh_VillaBody")
-
-[node name="RoofSlopeSouth" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.927184, -0.374607, 0, 0.374607, 0.927184, 0, 6.9, 3.0)
-mesh = SubResource("Mesh_RoofSlope")
-
-[node name="RoofSlopeNorth" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.927184, 0.374607, 0, -0.374607, 0.927184, 0, 6.9, -3.0)
-mesh = SubResource("Mesh_RoofSlope")
-
-[node name="RidgeCap" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.2, 0)
-mesh = SubResource("Mesh_RidgeCap")
+[node name="House" parent="." instance=ExtResource("house")]

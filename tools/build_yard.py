@@ -205,7 +205,90 @@ def barrier():
             box(x*1.47,.813,s*.21,.075,.19,.035,cream)
 
 
+def tile_roof(width, depth, base, rise):
+    """Terracotta courses on the two slopes of a timber gable."""
+    for s in (-1,1):
+        def tile(x, t, lift=0):
+            return (s*x,base+rise*(1-t)+lift,s*t*depth)
+        corners = [tile(-width,1),tile(width,1),tile(width,0),tile(-width,0)]
+        face(corners, "9e452a")
+        face(corners[::-1],"60382b")
+        face([(s*(width-.46),base,-depth),(s*(width-.46),base,depth),
+              (s*(width-.46),base+rise,0)][::-1],cream)
+        for row in range(9):
+            for i in range(32):
+                x = width*(i/16-1)
+                dx = width/16
+                y = (row+1)/9
+                face([tile(x,y,.052),tile(x+dx-.012,y,.052),
+                      tile(x+dx-.012,y-1/9,.003),tile(x,y-1/9,.003)],
+                     rng.choice(["cc5c37","b94d30","be5630","d06740"]))
+        box(0,base-.03,s*depth,width*2,.19,.17,"6c4031")
+    box(0,base+rise,0,width*2,.16,.26,"ae4830")
+
+
+def guardhouse():
+    plaster, teal, dark = "edcf9f","31797a","3d4b4b"
+    box(0,.15,0,22,.3,7.5,"b79d80")
+    box(0,2.25,3.5,22,4.5,.5,plaster)
+    box(0,1.07,3.24,21,1.54,.04,teal)
+    box(0,1.94,3.22,21,.055,.05,gold)
+    box(0,1.55,3.16,2.44,2.51,.15,dark)
+    for x in (-.57,.57):
+        box(x,1.53,3.065,1.11,2.42,.07,teal)
+        box(x,2.17,3.02,.85,.52,.03,"85a5aa")
+    for x in (-8,-4,4,8):
+        box(x,2.68,3.16,2.88,1.52,.18,dark)
+        for j in (-1,0,1):
+            box(x+j*.917,2.68,3.055,.854,1.34,.04,"7096a5")
+        box(x,1.88,3.08,3.06,.095,.48,"f3d7a2")
+    for s in (-1,1):
+        box(s*10.8,2.25,0,.5,4.5,7.5,plaster)
+        box(s*10.8,.73,0,.53,1.46,7.5,teal)
+        for x in (3.2,10.5):
+            box(x*s,2.33,-3.4,.44,4.66,.44,"835233")
+            box(x*s,.72,-3.4,.53,.9,.53,teal)
+            box(x*s,4.1,-3.4,.61,.245,.61,"503932")
+            box(x*s,4.2,0,.31,.32,8.3,"805137")
+    box(0,4.4,-3.57,22.9,.36,.43,"71442e")
+    box(0,4.4,-3.8,22.9,.07,.05,cream)
+    for i in range(11):
+        box(2*i-10,4.56,0,.14,.14,8.7,"543329")
+    tile_roof(11.51,4.36,4.56,1.98)
+    # A brass-framed depot board and two hanging lamps.
+    box(0,4.27,-3.86,3.49,.99,.13,"bc904b")
+    box(0,4.27,-3.94,3.35,.86,.05,teal)
+    for s in (-1,1):
+        box(6.6*s,3.88,-3.41,.065,.82,.065,dark)
+        box(6.6*s,3.47,-3.41,.54,.145,.54,dark)
+        box(6.6*s,3.36,-3.41,.35,.12,.35,cream)
+        for i in range(3):
+            x = s*(.54+i*.30)
+            face([(x,4.27,-3.972),(x+s*.24,4.52,-3.972),
+                  (x+s*.24,4.02,-3.972)][::s],cream)
+    box(0,4.27,-3.98,.36,.36,.03,gold)
+
+
+def villa():
+    box(0,3,0,18,6,12,"ebcfaa")
+    for s in (-1,1):
+        for y in (.58,3.07,5.86):
+            box(0,y,s*6,18.16,.22,.18,"58837c")
+            box(s*9,y,0,.18,.22,12.16,"58837c")
+        for y in (1.88,4.56):
+            for x in (-6,-2,2,6):
+                box(x,y,s*6.06,2.04,1.57,.14,"5f4937")
+                for dx in (-.45,.45):
+                    box(x+dx,y,s*6.14,.84,1.38,.03,"446373")
+                box(x,y-.86,s*6.15,2.36,.14,.53,"aa7551")
+            for z in (-3.2,0,3.2):
+                box(s*9.06,y,z,.15,1.52,1.9,"405963")
+                box(s*9.12,y-.82,z,.45,.14,2.06,"b2784c")
+    tile_roof(9.46,6.42,6,2.05)
+
+
 for name, build in [("yard_pallet",pallet),("yard_lumber",lumber),
-                    ("yard_container",container),("yard_ramp",ramp),("yard_rail",boxcar),("yard_barrier",barrier)]:
+                    ("yard_container",container),("yard_ramp",ramp),("yard_rail",boxcar),("yard_barrier",barrier),
+                    ("yard_guardhouse",guardhouse),("yard_villa",villa)]:
     build()
     export(name)
