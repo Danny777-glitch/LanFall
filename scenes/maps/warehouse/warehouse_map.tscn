@@ -233,10 +233,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0, 24.5)
 transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, 7.5, 0, 27.5)
 
 [node name="Barrier_SouthEntry1" parent="SouthApproach" instance=ExtResource("16_barrier")] 
-transform = Transform3D(0.984808, 0, -0.173648, 0, 1, 0, 0.173648, 0, 0.984808, -1.8, 0, 20.0)
+transform = Transform3D(0.984808, 0, -0.173648, 0, 1, 0, 0.173648, 0, 0.984808, -2.28, 0, 20.0)
 
 [node name="Barrier_SouthEntry2" parent="SouthApproach" instance=ExtResource("16_barrier")] 
-transform = Transform3D(0.984808, 0, 0.173648, 0, 1, 0, -0.173648, 0, 0.984808, 1.8, 0, 20.0)
+transform = Transform3D(0.984808, 0, 0.173648, 0, 1, 0, -0.173648, 0, 0.984808, 2.28, 0, 20.0)
 
 [node name="NorthApproach" type="Node3D" parent="."] 
 
@@ -247,10 +247,10 @@ transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 6.5, 0
 transform = Transform3D(-0.965926, 0, -0.258819, 0, 1, 0, 0.258819, 0, -0.965926, -7.5, 0, -27.5)
 
 [node name="Barrier_NorthEntry1" parent="NorthApproach" instance=ExtResource("16_barrier")] 
-transform = Transform3D(-0.984808, 0, 0.173648, 0, 1, 0, -0.173648, 0, -0.984808, 1.8, 0, -20.0)
+transform = Transform3D(-0.984808, 0, 0.173648, 0, 1, 0, -0.173648, 0, -0.984808, 2.28, 0, -20.0)
 
 [node name="Barrier_NorthEntry2" parent="NorthApproach" instance=ExtResource("16_barrier")] 
-transform = Transform3D(-0.984808, 0, -0.173648, 0, 1, 0, 0.173648, 0, -0.984808, -1.8, 0, -20.0)
+transform = Transform3D(-0.984808, 0, -0.173648, 0, 1, 0, 0.173648, 0, -0.984808, -2.28, 0, -20.0)
 
 [node name="WestFlank" type="Node3D" parent="."] 
 
@@ -272,7 +272,7 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -11.5, 0, -3.8)
 [node name="EastFlank" type="Node3D" parent="."] 
 
 [node name="TrainCar_EastRail" parent="EastFlank" instance=ExtResource("12_boxcar")] 
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 18.5, 0, 0)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 20.5, 0, 0)
 
 [node name="TimberLogs_EastSouth" parent="EastFlank" instance=ExtResource("14_timber_logs")] 
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 0, 9.5)

@@ -133,7 +133,79 @@ def ramp():
         box(0,.113,(i-4.5)*.605,1.82,.026,.075,steel)
 
 
+def wheel(x,z,sign):
+    # Axle runs across the car. The wheel profile includes a hub and steel tire.
+    for radius, depth, tint in [(.39,.0,"222b30"),(.33,.025,"4f5654"),(.17,.045,"313c40"),(.09,.06,"a09882")]:
+        ring = [(x+radius*cos(tau*i/16),.39+radius*sin(tau*i/16),z+depth*sign) for i in range(16)]
+        face(ring if sign==1 else ring[::-1],tint)
+        for i in range(16):
+            a,b = ring[i-1],ring[i]
+            edge = [a,b,(b[0],b[1],b[2]-.13*sign),(a[0],a[1],a[2]-.13*sign)]
+            face(edge if sign==-1 else edge[::-1],tint)
+
+
+def boxcar():
+    red, frame = "b74b32", "803b2b"
+    box(0,.695,0,13.96,.32,3.13,"333936")
+    box(0,2.23,0,13.78,2.78,3.02,red)
+    box(0,3.69,0,14,.17,3.2,"485256")
+    for s in (-1,1):
+        for x in (-5.73,-4.32,4.32,5.73):
+            wheel(x,s*1.48,s)
+        for x in (-5.02,5.02):
+            box(x,.51,1.553*s,1.53,.11,.07,steel)
+        for i in range(-6,7):
+            box(i*1.1,2.22,s*1.531,.095,2.76,.08,frame)
+        for x in (-6.88,6.88):
+            box(x,2.22,s*1.496,.174,2.81,.15,frame)
+        for y in (1.17,3.39):
+            box(0,y,s*1.569,13.78,.104,.025,cream)
+            box(s*6.931,y,0,.024,.104,3.015,cream)
+        for y in (.93,3.56):
+            box(0,y,s*1.565,13.9,.118,.07,frame)
+        for j in (-1,1):
+            box(j*.87,2.2,s*1.565,1.715,2.55,.055,"92432d")
+            for h in range(9):
+                box(j*.86,1.12+.269*h,s*1.599,1.61,.214,.021,"bd5a37")
+            box(j*.145,2.16,s*1.623,.06,2.5,.05,steel)
+            box(s*6.927,2.24,j*1.34,.096,2.74,.10,frame)
+        box(0,3.52,s*1.587,3.78,.11,.18,steel)
+        for z in (-.99,-.48):
+            box(s*6.96,2.16,z,.062,2.93,.05,steel)
+        for i in range(9):
+            box(s*6.973,.97+.3*i,-.735,.053,.53,.055,"d1ab73")
+        for j in range(5):
+            box(s*6.935,2.56+j*.122,.52,.048,.063,.85,frame)
+        for x in (-5.91,-3.75,3.75,5.91):
+            box(x,.71,s*1.58,.37,.099,.025,gold)
+    for i in range(17):
+        box(0,.018,(i-8)*.19,13.98,.028,.135,"624839")
+    for z in (-1.45,1.45):
+        box(0,.055,z,14,.061,.09,steel)
+
+
+def barrier():
+    concrete = "bbae94"
+    section = [(-.37,0),(.37,0),(.37,.25),(.19,.56),(.19,1.08),(.15,1.14),
+               (-.15,1.14),(-.19,1.08),(-.19,.56),(-.37,.25)]
+    for i in range(len(section)):
+        z,y = section[i-1]
+        z2,y2 = section[i]
+        face([(-1.6,y,z),(1.6,y,z),(1.6,y2,z2),(-1.6,y2,z2)],concrete)
+    for s in (-1,1):
+        end = [(s*1.6,y,z) for z,y in section]
+        face(end if s==-1 else end[::-1],concrete)
+        box(0,.807,s*.192,3.19,.375,.012,"394549")
+        for i in range(7):
+            x = -.014+(i-3)*.419
+            face([(s*(x-.17),.622,s*.2),(s*(x+.03),.622,s*.2),
+                  (s*(x+.20),.99,s*.2),(s*x,.99,s*.2)],gold)
+        for x in (-1,1):
+            box(x,.078,s*.37,.28,.136,.009,"403f3b")
+            box(x*1.47,.813,s*.21,.075,.19,.035,cream)
+
+
 for name, build in [("yard_pallet",pallet),("yard_lumber",lumber),
-                    ("yard_container",container),("yard_ramp",ramp)]:
+                    ("yard_container",container),("yard_ramp",ramp),("yard_rail",boxcar),("yard_barrier",barrier)]:
     build()
     export(name)
