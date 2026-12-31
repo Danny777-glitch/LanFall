@@ -20,13 +20,27 @@ CURRENT CHECKPOINT
 [done] Freight cars, lumber stacks, guardhouses, backdrop villas and instanced perimeter groves are in the map.
 [done] Soil borders and worn arrows now share the yard surface with the grass and asphalt.
 [done] Three local processes loaded matching player nodes. Two-process movement, damage, score, respawn and disconnect passed.
+[done] New site A signs on the east railcar and site B shelter on the west flank. Radar draws cover from static collisions.
+[done] Reduced shadow contrast, added warehouse shutter bays and matched indoor cover heights. Roof and 20 wall/door probes passed.
+[done] Practice rifle hits, score, ammunition, reload and target reset passed. LAN excludes practice targets.
+[done] Eight headless processes on one laptop all observed eight distinct spawns and one local player each. Staggered exits were clean.
+[ ] Investigate the two ENet channel errors logged by the host when seven clients quit at once. All seven were removed.
 [ ] Repeat on two physical machines and test a full lobby on the college network.
 
 Run Godot with --script res://tools/profile_all_presets.gd for a short uncapped solo spawn benchmark.
 RTX 4060 Laptop, Forward+, 1920 x 1080, scale 1.0, 45 warmup and 180 sampled frames per preset.
-LOW 4.17 ms, MEDIUM 4.53 ms, HIGH 7.02 ms, ULTRA 6.82 ms. Reported video memory 553 to 1107 MB.
+LOW 3.99 ms, MEDIUM 4.77 ms, HIGH 5.76 ms, ULTRA 5.85 ms. Reported video memory 369 to 513 MB.
+The final test disables mouse look while sampling so resizing cannot move the benchmark camera.
 These are single runs in a static view, with normal variation between presets. Combat and integrated GPU performance remain unmeasured.
 Run two Godot processes with --headless --script res://tools/test_lan.gd -- host and then the same command with join in place of host.
+
+WINDOWS PLAYTEST
+[done] Godot 4.7.2 release template with matching SHA-512 archive checksum. Local builds/Overgrowth/LanFall.exe and LanFall.pck.
+[done] Local builds/LanFall-Overgrowth-Win64.zip, 85,192,226 bytes. Extracted contents matched the packaged files.
+[done] Extracted lobby and direct practice launch both ran on Vulkan and exited cleanly. See PLAY.txt for controls.
+The source branch tracks the export preset. Compiled builds remain local and ignored by Git.
+Export the Windows Desktop preset into builds/Overgrowth after creating the directory. Include PLAY.txt, CREDITS.md and Godot license notices.
+Include any newly scripted scene or sound dependencies in export_presets.cfg. Test the exported EXE with -- --practice after every export.
 
 WORKFLOW
 1. Build assets in Blender with readable Python scripts and export GLB.
@@ -66,7 +80,7 @@ PHASE 3 — TROPICAL PLANTS
 [ ] Inspect shadows, clipping, transparency sorting and visibility at competitive distance.
 
 PHASE 4 — GROUND AND BUILDINGS
-[ ] Improve cracked concrete, worn yellow lane paint, soil edges and subtle weeds.
+[done] Improve cracked concrete, worn yellow lane paint, soil edges and subtle weeds.
 [done] Make spawn-compound buildings feel intentional and locally grounded, with cream plaster, terracotta roofs, simple windows and restrained damage.
 [ ] Check that roofs, walls and props align and that materials retain sensible scale.
 [ ] Add selected yard landmarks such as a watch post, signal mast and water tank if they support navigation.
@@ -78,7 +92,7 @@ PHASE 5 — MAP COMPOSITION
 [ ] Add a small amount of narrative detail at useful landmarks without crowding the play area.
 
 PHASE 6 — LIGHTING AND MATERIALS
-[ ] Tune warm daylight and cool shadows for readable player silhouettes.
+[done] Tune warm daylight and cool shadows for readable player silhouettes.
 [ ] Keep distant haze subtle and avoid washing out contrast.
 [done] Compare the LOW, MEDIUM, HIGH and ULTRA presets after scene changes.
 [ ] Test exposure and shadows on the laptop and on a lab PC or a comparable integrated GPU.

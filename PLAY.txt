@@ -1,0 +1,27 @@
+LAN FALL   /   OPERATION OVERGROWTH
+Warehouse 07   •   Windows x64 playtest
+
+GET STARTED
+Extract the entire ZIP to one folder. Keep LanFall.pck beside LanFall.exe.
+Open LanFall.exe, edit your codename and choose START to try the range.
+For a direct practice launch in PowerShell, use .\LanFall.exe -- --practice
+
+PLAY TOGETHER
+Use this same build on every PC on the same local network.
+One player opens LAN MULTIPLAYER and chooses HOST MATCH. Note the host's LAN IP.
+The other players enter that IP in LAN MULTIPLAYER and choose JOIN IP.
+The host counts toward the eight-player limit. This build uses UDP port 7777.
+A marks the east railcar. B marks the west shelter. Use the ramps to reach high cover.
+The host must stay in the game. Leave one at a time during this playtest.
+Use practice for the two resetting targets. They are disabled in LAN.
+
+CONTROLS
+W A S D     Move                      Mouse       Look
+Shift       Sprint                    Ctrl        Crouch
+Space       Jump                      R           Reload
+Left mouse  Fire                      Right mouse Aim
+1 to 4      Choose weapon             Wheel       Cycle weapon
+E           Smoke                     F           Inspect
+Tab         Scoreboard                Esc         Menu and graphics
+
+For slower PCs, try LOW with a 60 FPS cap. The college GPU is still untested.
