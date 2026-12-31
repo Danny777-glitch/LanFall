@@ -239,6 +239,7 @@ func show_hitmarker() -> void:
 
 
 func _update_scoreboard() -> void:
+	update_score(kill_count)
 	if not scoreboard_list:
 		return
 

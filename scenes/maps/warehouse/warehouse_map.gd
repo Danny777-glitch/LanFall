@@ -30,6 +30,9 @@ func _ready() -> void:
 	var net := _get_net_mgr()
 	if net and net.get("is_multiplayer_active"):
 		net.server_disconnected.connect(_return_to_lobby)
+		for target in get_tree().get_nodes_in_group("targets"):
+			if is_ancestor_of(target):
+				target.queue_free()
 		# In multiplayer: clear pre-placed player and spawn per-peer players
 		var static_player = get_node_or_null("Player")
 		if static_player:
@@ -136,7 +139,6 @@ func apply_quality_preset(preset: String) -> void:
 	match preset.to_upper():
 		"POWER_SAVER":
 			# Maximum Battery / Cool Whisper Fan Preset (Cap 60 FPS, Low Power)
-			env.sdfgi_enabled = false
 			env.ssil_enabled = false
 			env.ssao_enabled = true
 			env.ssao_radius = 1.0
@@ -152,7 +154,6 @@ func apply_quality_preset(preset: String) -> void:
 
 		"LOW":
 			# High FPS / Integrated GPU / Low VRAM (~1.0 GB)
-			env.sdfgi_enabled = false
 			env.ssil_enabled = false
 			env.ssao_enabled = false
 			env.ssr_enabled = false
@@ -166,7 +167,6 @@ func apply_quality_preset(preset: String) -> void:
 
 		"MEDIUM":
 			# Balanced / Older discrete GPUs (~1.5-2.0 GB VRAM)
-			env.sdfgi_enabled = false
 			env.ssil_enabled = false
 			env.ssao_enabled = true
 			env.ssao_radius = 1.2
@@ -182,16 +182,10 @@ func apply_quality_preset(preset: String) -> void:
 			print("[Graphics] Applied preset: MEDIUM (Balanced)")
 
 		"HIGH":
-			# Recommended Default for RTX 3050 6GB (~2.5-3.2 GB VRAM, 300+ FPS)
-			env.sdfgi_enabled = true
-			env.sdfgi_cascades = 4
-			env.sdfgi_min_cell_size = 0.25
-			env.sdfgi_bounce_feedback = 0.45
-			env.sdfgi_max_distance = 100.0
-			env.sdfgi_y_scale = 1
+			# Use a consistent ambient fill throughout the covered lanes.
 			env.ssil_enabled = true
 			env.ssil_radius = 4.5
-			env.ssil_intensity = 0.7
+			env.ssil_intensity = 0.35
 			env.ssao_enabled = true
 			env.ssao_radius = 1.4
 			env.ssao_intensity = 1.3
@@ -211,14 +205,10 @@ func apply_quality_preset(preset: String) -> void:
 			print("[Graphics] Applied preset: HIGH (RTX 3050 Target)")
 
 		"ULTRA":
-			# Maximum Visual Fidelity (smooth, cinematic, zero grain)
-			env.sdfgi_enabled = true
-			env.sdfgi_cascades = 4
-			env.sdfgi_min_cell_size = 0.25
-			env.sdfgi_bounce_feedback = 0.45
+			# Longer shadow range and more reflection steps.
 			env.ssil_enabled = true
 			env.ssil_radius = 5.0
-			env.ssil_intensity = 0.8
+			env.ssil_intensity = 0.45
 			env.ssao_enabled = true
 			env.ssao_radius = 1.5
 			env.ssao_intensity = 1.4
@@ -227,6 +217,7 @@ func apply_quality_preset(preset: String) -> void:
 			env.ssr_max_steps = 48
 			env.volumetric_fog_enabled = true
 			env.volumetric_fog_density = 0.0012
+			env.volumetric_fog_length = 85.0
 			env.glow_enabled = true
 			env.glow_intensity = 0.25
 			if sun_node:

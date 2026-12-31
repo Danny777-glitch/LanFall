@@ -7,8 +7,7 @@
 [ext_resource type="Texture2D" path="res://assets/textures/pbr_4k/dirty_concrete/dirty_concrete_diffuse_4k.jpg" id="4_concrete_diff"]
 [ext_resource type="Texture2D" path="res://assets/textures/pbr_4k/dirty_concrete/dirty_concrete_nor_gl_4k.jpg" id="5_concrete_norm"]
 [ext_resource type="Texture2D" path="res://assets/textures/pbr_4k/dirty_concrete/dirty_concrete_arm_4k.jpg" id="6_concrete_rough"]
-[ext_resource type="PackedScene" path="res://assets/models/wooden_military_crate/wooden_military_crate.gltf" id="7_crate_model"]
-[ext_resource type="PackedScene" path="res://assets/models/old_military_crate/old_military_crate.gltf" id="8_oldcrate_model"]
+[ext_resource type="PackedScene" path="res://assets/models/overgrowth/supply_crate.glb" id="indoor_crate"]
 [ext_resource type="PackedScene" path="res://assets/models/overgrowth/oil_drum.glb" id="9_barrel_model"]
 [ext_resource type="PackedScene" path="res://assets/models/hanging_industrial_lamp/hanging_industrial_lamp.gltf" id="10_lamp_model"]
 
@@ -26,7 +25,7 @@ roughness = 0.85
 ao_enabled = true
 ao_texture = ExtResource("6_concrete_rough")
 ao_texture_channel = 0
-uv1_scale = Vector3(0.35, 0.35, 0.35)
+uv1_scale = Vector3(0.15, 0.15, 0.15)
 uv1_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="Mat_SteelBeams"]
@@ -87,6 +86,9 @@ size = Vector3(5.5, 7.0, 0.4)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_SideWallSegment"]
 size = Vector3(0.4, 7.0, 12.0)
+
+[sub_resource type="BoxShape3D" id="CaseCollision"]
+size = Vector3(1.4, 1.275, 1.2)
 
 [sub_resource type="CylinderShape3D" id="DrumCollision"]
 radius = 0.35
@@ -236,11 +238,16 @@ light_color = Color(1, 0.94, 0.82, 1)
 light_energy = 2.0
 omni_range = 14.0
 
-[node name="CrateStackL1" parent="." instance=ExtResource("7_crate_model")]
-transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, -4.2, 0, -2.5)
+[node name="CrateStackL1" parent="." instance=ExtResource("indoor_crate")]
+position = Vector3(-4.2, 0.045, -2.5)
 
-[node name="CrateStackL2" parent="." instance=ExtResource("8_oldcrate_model")]
-transform = Transform3D(1.159111, 0, 0.310583, 0, 1.2, 0, -0.310583, 0, 1.159111, -4.2, 0.56, -2.5)
+[node name="CrateStackL2" parent="." instance=ExtResource("indoor_crate")]
+position = Vector3(-4.2, 0.895, -2.5)
+scale = Vector3(1, 0.5, 1)
+
+[node name="CaseCollisionL" type="CollisionShape3D" parent="."]
+position = Vector3(-4.2, 0.6825, -2.5)
+shape = SubResource("CaseCollision")
 
 [node name="BarrelL1" parent="." instance=ExtResource("9_barrel_model")]
 position = Vector3(-5.5, 0.045, -2.2)
@@ -249,11 +256,16 @@ position = Vector3(-5.5, 0.045, -2.2)
 position = Vector3(-5.5, 0.545, -2.2)
 shape = SubResource("DrumCollision")
 
-[node name="CrateStackR1" parent="." instance=ExtResource("7_crate_model")]
-transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 4.2, 0, 2.5)
+[node name="CrateStackR1" parent="." instance=ExtResource("indoor_crate")]
+position = Vector3(4.2, 0.045, 2.5)
 
-[node name="CrateStackR2" parent="." instance=ExtResource("8_oldcrate_model")]
-transform = Transform3D(1.159111, 0, -0.310583, 0, 1.2, 0, 0.310583, 0, 1.159111, 4.2, 0.56, 2.5)
+[node name="CrateStackR2" parent="." instance=ExtResource("indoor_crate")]
+position = Vector3(4.2, 0.895, 2.5)
+scale = Vector3(1, 0.5, 1)
+
+[node name="CaseCollisionR" type="CollisionShape3D" parent="."]
+position = Vector3(4.2, 0.6825, 2.5)
+shape = SubResource("CaseCollision")
 
 [node name="BarrelR1" parent="." instance=ExtResource("9_barrel_model")]
 position = Vector3(5.5, 0.045, 2.2)

@@ -165,6 +165,19 @@ func interior():
                 box(7.68,6.18,z*s+j*0.72,0.04,0.71,0.65,Color("98b8cb"))
         for i in range(7):
             box(s*2.15,0.05,1.0+i*1.94,0.09,0.007,1.17,GOLD)
+        # Flush shutter bays and conduit stay outside the usable lanes.
+        box(7.74,3.2,s*7.1,0.08,3.35,4.22,INK)
+        for i in range(14):
+            box(7.689,1.68+0.23*i,s*7.1,0.028,0.21,3.96,Color("47777a"))
+        box(7.65,4.91,s*7.1,0.19,0.22,4.32,IVORY)
+        box(7.62,5.36,s*7.8,0.09,0.085,11.8,INK)
+        for z in [3.1,11.4]:
+            box(7.63,3.12,z*s,0.1,3.4,0.082,INK)
+            box(7.56,2.2,z*s,0.2,0.59,0.45,Color("54615e"))
+            box(7.45,2.24,z*s,0.025,0.11,0.29,GOLD)
+        # Exposed diagonal framing on the inner gable.
+        beam(2.8*s,4.6,7.6*s,6.73,13.62,0.16,0.14,IVORY)
+        box(5.15*s,4.5,13.64,5.05,0.15,0.14,IVORY)
     box(0,4.31,13.71,5.44,0.22,0.19,IVORY)
 
 func vines(s):

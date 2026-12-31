@@ -43,6 +43,11 @@ func _run() -> void:
 		return
 	while net.viewers.get(1, []).is_empty() or net.viewers.get(b.peer_id, []).is_empty():
 		await process_frame
+	await process_frame
+	if not get_nodes_in_group("targets").is_empty():
+		push_error("Practice targets leaked into LAN")
+		quit(1)
+		return
 	if host:
 		a.position.x += 1.0
 		while b.position.x > 3.2:

@@ -34,4 +34,13 @@ func run():
                     return
                 tests += 1
     print(tests," entry and wall probes passed")
+    for side in [-1,1]:
+        for probe in [[4.2,2.5,1.32],[5.5,2.2,1.045]]:
+            var top = Vector3(side*probe[0],2.5,side*probe[1])
+            var hit = space.intersect_ray(PhysicsRayQueryParameters3D.create(top,top-Vector3.UP*3))
+            if hit.is_empty() or abs(hit.position.y-probe[2])>0.01:
+                push_error(str("Unexpected cover height below ",top))
+                quit(1)
+                return
+    print("Both indoor crate stacks and drums have matching collision heights")
     quit()
