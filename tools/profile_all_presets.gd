@@ -17,20 +17,34 @@ func _run_profiler() -> void:
 
 	var presets := ["LOW", "MEDIUM", "HIGH", "ULTRA"]
 	var results := {}
+	# Benchmark fixed native resolution without changing saved preferences.
+	var perf := root.get_node("PerfSettings")
+	perf.dynamic_resolution_enabled = false
+	root.scaling_3d_scale = 1.0
+	root.size = Vector2i(1920, 1080)
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+	await process_frame
+	print("Viewport ", root.size, " render scale ", root.scaling_3d_scale)
 
 	for preset in presets:
 		map_node.apply_quality_preset(preset)
-		
+
 		# Warmup frames
 		for f in range(45):
 			await process_frame
+		Engine.max_fps = 0
+		OS.low_processor_usage_mode = false
 
 		var total_time := 0.0
-		var frames := 90
+		var frames := 180
 		var min_ms := 9999.0
 		var max_ms := 0.0
 
 		for f in range(frames):
+			if Engine.max_fps != 0:
+				push_error("Frame cap changed while profiling. Repeat the benchmark.")
+				quit(1)
+				return
 			var t0 := Time.get_ticks_usec()
 			await process_frame
 			var dt := (Time.get_ticks_usec() - t0) / 1000.0

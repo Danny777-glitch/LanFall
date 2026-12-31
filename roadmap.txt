@@ -15,6 +15,19 @@ CURRENT CHECKPOINT
 [done] First original supply-crate model was built in Blender, exported as GLB and integrated at the warehouse.
 [done] GitHub checkpoint exists on operation-overgrowth. The main branch remains the baseline.
 
+31 DECEMBER PLAYTEST
+[done] Both ramps reach the container roofs. Both entry gaps passed player-width traversal.
+[done] Freight cars, lumber stacks, guardhouses, backdrop villas and instanced perimeter groves are in the map.
+[done] Soil borders and worn arrows now share the yard surface with the grass and asphalt.
+[done] Three local processes loaded matching player nodes. Two-process movement, damage, score, respawn and disconnect passed.
+[ ] Repeat on two physical machines and test a full lobby on the college network.
+
+Run Godot with --script res://tools/profile_all_presets.gd for a short uncapped solo spawn benchmark.
+RTX 4060 Laptop, Forward+, 1920 x 1080, scale 1.0, 45 warmup and 180 sampled frames per preset.
+LOW 4.17 ms, MEDIUM 4.53 ms, HIGH 7.02 ms, ULTRA 6.82 ms. Reported video memory 553 to 1107 MB.
+These are single runs in a static view, with normal variation between presets. Combat and integrated GPU performance remain unmeasured.
+Run two Godot processes with --headless --script res://tools/test_lan.gd -- host and then the same command with join in place of host.
+
 WORKFLOW
 1. Build assets in Blender with readable Python scripts and export GLB.
 2. Import into Godot with the intended material settings and gameplay collision.
@@ -24,19 +37,19 @@ WORKFLOW
 6. Save a Git checkpoint to operation-overgrowth after each verified milestone.
 Use Eco power mode and automatic fan control for Blender modelling. Keep previews small while iterating. Use the laptop RTX 4060 for development previews and check the college GPU separately before setting final effects.
 
-NEXT SESSION — SUPPLY CRATE FINISH
-[ ] Inspect the current Blender-built crate at player height and in a wider map view.
+SUPPLY CRATE FINISH
+[done] Inspect the current Blender-built crate at player height and in a wider map view.
 [ ] Adjust wood color, weathering, painted depot markings, corner hardware and plank spacing to fit Warehouse 07.
 [ ] Check that crate stacks sit flush and keep their current collision footprint.
-[ ] Confirm Godot imports the GLB material colors as intended.
-[ ] Capture an in-game detail view and publish a verified GitHub checkpoint.
+[done] Confirm Godot imports the GLB material colors as intended.
+[done] Capture an in-game detail view and publish a verified GitHub checkpoint.
 
 PHASE 1 — CORE PROP LIBRARY
 [done] Red drums at both indoor crate piles. Checked floor placement and cylinder hits in solo practice. Left pile is in deep shadow.
 [ ] Military supply crate variants. Create closed, open and damaged forms that share the same wood and metal language.
-[ ] Timber pallet and stacked boards. Add readable plank construction and tidy silhouettes.
-[ ] Sandbags or low concrete barriers. Build fair cover that matches existing collision and lanes.
-[ ] Container. Create faded mustard or teal corrugated panels, corner posts, doors, locking bars and compact collision.
+[done] Timber pallet and stacked boards. Add readable plank construction and tidy silhouettes.
+[done] Sandbags or low concrete barriers. Build fair cover that matches existing collision and lanes.
+[done] Container. Create faded mustard or teal corrugated panels, corner posts, doors, locking bars and compact collision.
 [ ] For each prop, produce a Blender source script, GLB, Godot import settings and one close screenshot.
 
 PHASE 2 — WAREHOUSE EXTERIOR
@@ -48,13 +61,13 @@ PHASE 2 — WAREHOUSE EXTERIOR
 
 PHASE 3 — TROPICAL PLANTS
 [ ] Build a small reusable set of stylized broad-leaf vine, ground grass, fern, shrub and tropical tree assets.
-[ ] Keep vegetation low around firing lanes and more concentrated at walls, fences and corners.
-[ ] Use inexpensive materials and instancing for repeated plants.
+[done] Keep vegetation low around firing lanes and more concentrated at walls, fences and corners.
+[done] Use inexpensive materials and instancing for repeated plants.
 [ ] Inspect shadows, clipping, transparency sorting and visibility at competitive distance.
 
 PHASE 4 — GROUND AND BUILDINGS
 [ ] Improve cracked concrete, worn yellow lane paint, soil edges and subtle weeds.
-[ ] Make spawn-compound buildings feel intentional and locally grounded, with cream plaster, terracotta roofs, simple windows and restrained damage.
+[done] Make spawn-compound buildings feel intentional and locally grounded, with cream plaster, terracotta roofs, simple windows and restrained damage.
 [ ] Check that roofs, walls and props align and that materials retain sensible scale.
 [ ] Add selected yard landmarks such as a watch post, signal mast and water tank if they support navigation.
 
@@ -67,14 +80,14 @@ PHASE 5 — MAP COMPOSITION
 PHASE 6 — LIGHTING AND MATERIALS
 [ ] Tune warm daylight and cool shadows for readable player silhouettes.
 [ ] Keep distant haze subtle and avoid washing out contrast.
-[ ] Compare the LOW, MEDIUM, HIGH and ULTRA presets after scene changes.
+[done] Compare the LOW, MEDIUM, HIGH and ULTRA presets after scene changes.
 [ ] Test exposure and shadows on the laptop and on a lab PC or a comparable integrated GPU.
 [ ] Keep high-cost effects optional where lab performance needs it.
 
 PHASE 7 — PERFORMANCE AND MULTIPLAYER
 [ ] Measure representative 1080p frame times and memory with the actual college lab GPU.
 [ ] Check texture sizes, shadow cost, plant counts, visible object count and draw calls.
-[ ] Keep detail assets low-poly and share meshes/materials where practical.
+[done] Keep detail assets low-poly and share meshes/materials where practical.
 [ ] Run a two-machine LAN session and check spawn visibility, collisions, cover and frame stability.
 [ ] Recheck solo practice, bots, target dummies, HUD and respawn behavior after map changes.
 
@@ -82,7 +95,7 @@ PHASE 8 — FINAL POLISH AND HANDOFF
 [ ] Capture consistent before-and-after images at player height and from an overview.
 [ ] Resolve Godot parse, import and runtime errors.
 [ ] Verify every new prop has usable collision and a sensible scale.
-[ ] Record target PC specs and observed performance.
+[done] Record target PC specs and observed performance.
 [ ] Publish a final tested checkpoint on operation-overgrowth and prepare a build only after the project is stable.
 
 QUALITY CHECK FOR EACH CHANGE
