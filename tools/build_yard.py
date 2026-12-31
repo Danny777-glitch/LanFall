@@ -3,6 +3,7 @@ from pathlib import Path
 from math import sin, cos, tau
 from random import Random
 import bpy
+import sys
 
 OUT = Path(__file__).resolve().parents[1] / "assets/models/overgrowth"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -287,8 +288,56 @@ def villa():
     tile_roof(9.46,6.42,6,2.05)
 
 
+def shelter():
+    rng.seed(71)
+    # Four reused hardwood posts, galvanized shoes and a low tin canopy.
+    for s in (-1, 1):
+        for t in (-1, 1):
+            x,z = 2.6*s,2.2*t
+            box(x,1.9,z,.40,3.8,.4,"905935")
+            box(x,.32,z,.44,.64,.44,"46595b")
+            for y in (.17,.58,3.34,3.66):
+                box(x,y,z,.46,.075,.46,steel)
+            for y in (.82,1.04):
+                box(x,y,z,.405,.12,.405,gold)
+            for y in (.36,3.48):
+                box(x,y,z,.48,.075,.075,"94a39b")
+        box(0,3.81,2.2*s,6.36,.34,.32,"7b4a31")
+        box(2.6*s,3.81,0,.32,.34,5.04,"7b4a31")
+        box(0,4.13,s*2.57,6.4,.32,.08,"23626a")
+        box(3.18*s,4.13,0,.08,.32,5.2,"23626a")
+        box(0,4.26,s*2.62,6.45,.045,.04,cream)
+        # B identifies the west depot from either approach.
+        box(0,3.72,2.66*s,1.15,1.08,.09,"243d42")
+        box(0,3.72,2.72*s,1.05,.98,.045,gold)
+        for y in (3.38,3.72,4.06):
+            box(-.03*s,y,2.76*s,.42,.115,.04,"273844")
+        box(-.21*s,3.72,2.76*s,.12,.78,.04,"273844")
+        for y in (3.55,3.89):
+            box(.19*s,y,2.76*s,.12,.27,.04,"273844")
+    for i in range(9):
+        box((i-4)*.72,4.055,0,.14,.18,5.08,rng.choice(wood))
+    box(0,4.18,0,6.36,.10,5.13,"38737b")
+    for i in range(24):
+        box((i-11.5)*.26,4.245,0,.04,.05,5.13,"549397")
+    # Low hanging foliage kept above head height.
+    for s in (-1,1):
+        for i in range(12):
+            x = s*(1.35+i*.15)
+            for k in range(rng.randint(2,7)):
+                y = 4.32-k*.17
+                z = (2.69 + .04*cos(i+k))*s
+                points = [(x-.16,y,z),(x,y+.16,z),(x+.16,y,z),(x+.05,y-.23,z+s*.09)]
+                color = rng.choice(["74953c","89ae45","416941","5b863d"])
+                face(points,color)
+                face(points[::-1],color)
+
+
+requested = sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else []
 for name, build in [("yard_pallet",pallet),("yard_lumber",lumber),
                     ("yard_container",container),("yard_ramp",ramp),("yard_rail",boxcar),("yard_barrier",barrier),
-                    ("yard_guardhouse",guardhouse),("yard_villa",villa)]:
+                    ("yard_guardhouse",guardhouse),("yard_villa",villa),("yard_shelter",shelter)]:
+    if requested and name not in requested:
+        continue
     build()
     export(name)
